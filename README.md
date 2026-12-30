@@ -167,10 +167,7 @@ base58.b58decode_check("TSSMHYeV2uE9qYH95DqyoCuNCzEL1NvU3S").hex()
 > 1 TRX
 
 49. If i want to grab the latest tron/usdt price how would i go about doing so? I cannot find anywhere the API offers 😕
-> You can use my API (Fair use policy)  
-> $ curl -s --data "TRON USDT" https://price.justyy.workers.dev/query
-> {"query":["TRON USDT"],"time":"2021-09-21T01:11:16.186Z","result":["1 tron = 0.08916068705152887 usdt"]}
-> You can also try the following:
+> You can try the following:
 > 1. https://winklink.org/
 > 2. https://coinmarketcap.com/
 > 3. https://www.coingecko.com/en
@@ -414,10 +411,6 @@ value: "\n\025A\210$S\221\364\304\224lU7\026\344\207)\377\304\3132\375\313\022\0
 
 98. Converting Hex to ASCII:
 ```bash
-curl -s -X POST --data "524556455254206f70636f6465206578656375746564" "https://str.justyy.workers.dev/hex"
-```
-or
-```bash
 echo "524556455254206f70636f6465206578656375746564" | xxd -ps -r
 ```
 
@@ -512,7 +505,7 @@ You can use:
 > https://cs.tether.to/
 
 125. How do I get the current USDT price？
-> You can use the free API: https://price.justyy.workers.dev/
+> See question 49.
 
 126. How to Query TRX balance?
 > https://developers.tron.network/docs/query-trx-balance
@@ -540,7 +533,7 @@ You can use:
 > https://developers.tron.network/reference/json-rpc-api-overview
 
 134. How much bandwidth/energy for freezing the TRX?
-> https://tronstation.io/
+> See question 86 for the formula and the node request.
 
 135. How to freeze trx for account that i created using tronweb?
 > https://developers.tron.network/reference/freezebalance
@@ -644,7 +637,7 @@ Similarly, to send a transfer, you can use the following:
 result = tron.trx.send_transaction('recipient_address', 'amount', 'sender_private_key')
 ```
 
-There are many other methods available in tronapi that you can use to interact with the Tron network. You can check out the official documentation for more information: https://tronapi.github.io/py-tronapi/latest/
+There are many other methods available in tronapi that you can use to interact with the Tron network.
 
 157. How to Activate a TRON Wallet Address?
 > https://helloacm.com/how-to-activate-a-tron-trx-blockchain-wallet-address/
@@ -700,8 +693,7 @@ If you have checked all of these things and your Tron node is still not download
 > https://developers.tron.network/reference/estimateenergy
 
 173. How to estimate or compute the energy obtained?
-> The formula is 
-> Energy obtained = the TRX frozen for gaining Energy / the total TRX frozen for gaining Energy in the entire network * 100,000,000,000
+> Use the formula in question 86. It reads `TotalEnergyLimit` from the node, because this total changes over time.
 
 174. How much Energey/Bandwidth by Staking or Burning TRX? The Resource Calculator: Stake or Burn TRX for Energey/Bandwidth
 > https://tronscan.org/#/tools/tronstation
